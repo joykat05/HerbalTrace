@@ -27,6 +27,9 @@ mongoose.connect(process.env.MONGODB_STRING)
   .then(() => console.log("MongoDB Connected"))
   .catch(err => console.log(err));
 
+app.get("/", (req, res) => {
+    res.send("HerbalTrace API is running");
+});
 app.use("/api/auth", authLimiter, authRoutes);
 app.use("/batches", authMiddleware, batchRoutes);
 app.use("/api/ai", authMiddleware, aiRoutes);
