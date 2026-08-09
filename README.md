@@ -14,12 +14,12 @@ A traceability platform for managing essential oil production batches, linking l
 
 <p align="center">
   <img src="./screenshots/signup.png" alt="Sign Up" width="48%">
-  <img src="./screenshots/dashboard.png" alt="Dashboard" width="48%">
+  <img src="./screenshots/dashboard_full.png" alt="Dashboard" width="48%">
 </p>
 
 <p align="center">
-  <img src="./screenshots/batches.png" alt="Batch Management" width="48%">
-  <img src="./screenshots/ai-insights.png" alt="AI Insights" width="48%">
+  <img src="./screenshots/batches_full.png" alt="Batch Management" width="48%">
+  <img src="./screenshots/ai_insights_full.png" alt="AI Insights" width="48%">
 </p>
 
 ---
