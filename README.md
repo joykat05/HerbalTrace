@@ -330,7 +330,7 @@ Authentication is JWT-based, with organization scoping enforced server-side so u
 ### Database Schema
 
 <p align="center">
-  <img src="./screenshots/database-schema.png" alt="HerbalTrace Database Schema" width="80%">
+ <img width="624" height="260" alt="HerbalTrace database schema" src="https://github.com/user-attachments/assets/fed0a2ed-accb-4a7f-8ad8-f6c846eadbad" />
 </p>
 
 ---
