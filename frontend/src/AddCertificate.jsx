@@ -22,10 +22,26 @@ export default function CertificateForm() {
     handleSubmit,
     setValue,
     getValues,
+    watch,
+    trigger,
     control,
     reset,
     formState: { errors },
   } = useForm();
+  const issuedDate = watch("issuedDate");
+
+  const minExpiryDate = issuedDate
+    ? new Date(
+        issuedDate.getFullYear(),
+        issuedDate.getMonth(),
+        issuedDate.getDate() + 1
+      )
+    : undefined;
+   useEffect(() => {
+  if (getValues("expiryDate")) {
+    trigger("expiryDate");
+  }
+}, [issuedDate, getValues, trigger]);
 
   const [loading, setLoading] = useState(false);
 
@@ -319,12 +335,26 @@ formData.append("expiryDate", formatISO(data.expiryDate));
                 <Controller
                   control={control}
                   name="expiryDate"
+                  rules={{
+                    required: "Expiry date is required.",
+                    validate: (expiryDate) => {
+                      const issueDate = getValues("issuedDate");
+
+                      if (!expiryDate || !issueDate) return true;
+
+                      return (
+                        expiryDate > issueDate ||
+                        "Expiry date must be after issue date."
+                      );
+                    },
+                  }}
                   render={({ field }) => (
                     <DatePicker
                       selected={field.value}
                       onChange={(date) => field.onChange(date)}
                       placeholderText="dd-mm-yyyy"
                       dateFormat="dd-MM-yyyy"
+                      minDate={minExpiryDate}
                       withPortal
                       isClearable
                       showYearDropdown
@@ -336,6 +366,12 @@ formData.append("expiryDate", formatISO(data.expiryDate));
                     />
                   )}
                 />
+
+                {errors.expiryDate && (
+                  <p className="text-red-400 text-sm bg-black/50 rounded-2xl p-1">
+                    {errors.expiryDate.message}
+                  </p>
+                )}
 
                 <button
                   type="submit"

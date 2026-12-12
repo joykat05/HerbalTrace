@@ -288,7 +288,7 @@ export default function DispatchForm() {
                     <DatePicker
                       selected={field.value}
                       onChange={(date) => field.onChange(date)}
-                      placeholderText="dd-mm-yyyy"
+                      placeholderText="dd-mm-yyyy (Default: Current date)"
                       dateFormat="dd-MM-yyyy"
                       withPortal
                       isClearable

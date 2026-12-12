@@ -304,7 +304,7 @@ export default function Batches() {
                                             <td className="px-4 py-3">{batch.name}</td>
                                             <td className="px-4 py-3">{batch.plant}</td>
                                             <td className="px-4 py-3">{batch.yield.quantity} {batch.yield.unit}</td>
-                                            <td className="px-4 py-3">{batch.availableQuantity}</td>
+                                            <td className="px-4 py-3">{batch.availableQuantity} {batch.yield.unit}</td>
                                             <td className="px-4 py-3 capitalize whitespace-normal wrap-break-word">
                                                 {statusLabel(batch.status)}
                                             </td>
